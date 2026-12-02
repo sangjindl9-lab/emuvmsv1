@@ -52,13 +52,15 @@ npm run demo:simulator
 
 ### 초기 계정 (시드)
 
-| 이메일 | 역할 | 비밀번호 |
-|---|---|---|
-| `admin@eumbms.local` | 최고관리자 | `Eumbms!2026` |
-| `manager@eumbms.local` | 관리자 | `Eumbms!2026` |
-| `operator@eumbms.local` | 운전원 (제어 요청) | `Eumbms!2026` |
-| `approver@eumbms.local` | 승인자 (제어 승인/실행) | `Eumbms!2026` |
-| `viewer@eumbms.local` | 조회자 | `Eumbms!2026` |
+비밀번호는 소스에 없습니다. `SEED_PASSWORD` 환경변수로 정하거나, 비워 두면 시드 실행 때 무작위로 만들어 **한 번만** 출력합니다.
+
+| 이메일 | 역할 |
+|---|---|
+| `admin@eumbms.local` | 최고관리자 |
+| `manager@eumbms.local` | 관리자 |
+| `operator@eumbms.local` | 운전원 (제어 요청) |
+| `approver@eumbms.local` | 승인자 (제어 승인/실행) |
+| `viewer@eumbms.local` | 조회자 |
 
 운영 배포 직후 반드시 비밀번호를 변경하고 `SESSION_SECRET`을 새 값으로 교체하세요.
 

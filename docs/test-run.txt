@@ -54,9 +54,7 @@ migrations/
 All migrations have been successfully applied.
 EUMBMS 시드 시작
 시드 완료
-관리자: admin@eumbms.local / Eumbms!2026
-승인자: approver@eumbms.local / Eumbms!2026
-운전원: operator@eumbms.local / Eumbms!2026
+초기 계정(admin·manager·operator·approver·viewer@eumbms.local) 비밀번호: (출력 생략)
 ── 타입체크 ──
 ── 단위·소켓 테스트 ──
 

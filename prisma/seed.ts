@@ -10,7 +10,8 @@ function hashPassword(password: string): string {
   return `scrypt$${salt}$${scryptSync(password, salt, 64).toString("hex")}`;
 }
 
-const DEMO_PASSWORD = "Eumbms!2026";
+// 소스에 고정 비밀번호를 두지 않음: SEED_PASSWORD 환경변수, 없으면 무작위 생성 후 한 번만 출력
+const DEMO_PASSWORD = process.env.SEED_PASSWORD || randomBytes(12).toString("base64url");
 
 async function main() {
   console.log("EUMBMS 시드 시작");
@@ -40,7 +41,7 @@ async function main() {
   }
 
   const users = [
-    { email: "admin@eumbms.local", name: "이상진", role: "SUPER_ADMIN", phone: "010-2643-6014" },
+    { email: "admin@eumbms.local", name: "최고관리자", role: "SUPER_ADMIN" },
     { email: "manager@eumbms.local", name: "김관리", role: "ADMIN" },
     { email: "operator@eumbms.local", name: "박운전", role: "OPERATOR" },
     { email: "approver@eumbms.local", name: "최승인", role: "APPROVER" },
@@ -544,9 +545,8 @@ async function main() {
   });
 
   console.log("시드 완료");
-  console.log(`관리자: admin@eumbms.local / ${DEMO_PASSWORD}`);
-  console.log(`승인자: approver@eumbms.local / ${DEMO_PASSWORD}`);
-  console.log(`운전원: operator@eumbms.local / ${DEMO_PASSWORD}`);
+  const pwNote = process.env.SEED_PASSWORD ? "SEED_PASSWORD 환경변수 값" : `${DEMO_PASSWORD} (무작위 생성 — 이번 한 번만 표시, 로그인 후 바로 변경)`;
+  console.log(`초기 계정(admin·manager·operator·approver·viewer@eumbms.local) 비밀번호: ${pwNote}`);
 }
 
 main()

@@ -101,7 +101,7 @@ cat <<EOF
 설치 완료.
 - 서비스: systemctl status eumbms
 - 주소:   http://$(hostname -I | cut -d' ' -f1):3000
-- 초기 관리자: admin@eumbms.local / Eumbms!2026 (로그인 후 즉시 변경)
+- 초기 관리자: admin@eumbms.local / 시드 출력에 표시된 비밀번호 (로그인 후 즉시 변경)
 - 게이트웨이: /etc/systemd/system/eumbms-gateway.service 의 EUMBMS_GATEWAY_TOKEN 을 설정한 뒤
              systemctl enable --now eumbms-gateway
 - HTTPS: 앞단에 nginx/Caddy 리버스 프록시를 두고 NODE_ENV=production(secure 쿠키)을 유지하세요.

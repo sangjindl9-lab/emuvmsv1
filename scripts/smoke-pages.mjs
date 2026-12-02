@@ -12,7 +12,7 @@ async function main() {
   const login = await fetch(`${BASE}/api/v1/auth/login`, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ email: "admin@eumbms.local", password: "Eumbms!2026" }),
+    body: JSON.stringify({ email: "admin@eumbms.local", password: process.env.SEED_PASSWORD }),
   });
   const cookie = (login.headers.getSetCookie?.() ?? []).map((v) => v.split(";")[0]).join("; ");
   if (!login.ok) throw new Error(`로그인 실패 ${login.status}`);

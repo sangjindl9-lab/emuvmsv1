@@ -22,7 +22,7 @@
 ```bash
 curl -c cookie.txt -X POST https://bms.example.com/api/v1/auth/login \
   -H 'content-type: application/json' \
-  -d '{"email":"admin@eumbms.local","password":"Eumbms!2026"}'
+  -d '{"email":"admin@eumbms.local","password":"<비밀번호>"}'
 ```
 
 ## 대시보드·관제

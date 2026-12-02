@@ -6,8 +6,16 @@ import { hasPermission } from "./rbac";
 export const SESSION_COOKIE = "eumbms_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 8;
 
+// 운영에서 SESSION_SECRET 이 없으면 공개된 개발용 값 대신 프로세스별 무작위 키 사용 (재시작 시 로그인만 풀림)
+let fallbackSecret: string | undefined;
 function secret(): string {
-  return process.env.SESSION_SECRET || "eumbms-dev-secret";
+  if (process.env.SESSION_SECRET) return process.env.SESSION_SECRET;
+  if (process.env.NODE_ENV !== "production") return "eumbms-dev-secret";
+  if (!fallbackSecret) {
+    fallbackSecret = randomBytes(32).toString("hex");
+    console.warn("[auth] SESSION_SECRET 환경변수가 없습니다. 임시 무작위 키를 사용합니다 — 배포 변수에 꼭 설정하세요.");
+  }
+  return fallbackSecret;
 }
 
 export function hashPassword(password: string): string {

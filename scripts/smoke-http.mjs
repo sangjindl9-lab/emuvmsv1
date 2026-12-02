@@ -35,7 +35,7 @@ async function request(path, options = {}) {
   return { status: response.status, data, text, headers: response.headers };
 }
 
-async function login(email, password = "Eumbms!2026") {
+async function login(email, password = process.env.SEED_PASSWORD) {
   const response = await fetch(`${BASE}/api/v1/auth/login`, {
     method: "POST",
     headers: { "content-type": "application/json" },
